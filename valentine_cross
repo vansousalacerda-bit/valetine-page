@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine?</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #e0f7fa;
+            color: #4caf50;
+            text-align: center;
+            padding-top: 50px;
+            background-image: url('data:image/jpg;base64,{{IMAGE_BASE64}}'); /* Base64 da imagem carregada */
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            height: 100vh;
+        }
+
+        .container {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2e7d32;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 24px;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s, font-size 0.3s, opacity 0.3s;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button#yes {
+            background-color: #7cc576;
+            color: white;
+            border: 2px solid #558b2f;
+        }
+
+        button#no {
+            background-color: #ff9e80;
+            color: white;
+            border: 2px solid #d32f2f;
+        }
+
+        /* Efeito de encolher e desaparecer do botão "Não" */
+        button#no.flee {
+            transform: scale(0.5);  /* Encolher */
+            opacity: 0;  /* Ficar invisível */
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        button#no:hover {
+            transform: scale(1.2);  /* Quando passa o mouse, o botão cresce */
+            transition: transform 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Queres ser o meu Valentine?</h1>
+        <div class="buttons">
+            <button id="yes" onclick="answer('sim')">Sim</button>
+            <button id="no" onclick="answer('nao')" onmouseover="makeFlee()">Não</button>
+        </div>
+    </div>
+
+    <script>
+        function answer(response) {
+            if (response === 'sim') {
+                alert("Aww, obrigada! <3");
+            }
+        }
+
+        function makeFlee() {
+            document.getElementById('no').classList.add('flee');
+        }
+    </script>
+</body>
+</html>
